@@ -1,0 +1,73 @@
+appId: me.com.easytaxi
+---
+- launchApp
+
+- tapOn: Jeeny
+- waitForAnimationToEnd
+
+- tapOn: Search Icon
+- inputText: Makka Mall
+
+- tapOn:
+    point: 50%,11%
+
+- tapOn:
+    point: 84%,88%
+
+- waitForAnimationToEnd
+
+- inputText: Areefa Mall
+
+- tapOn:
+    point: 50%,11%
+
+- tapOn: "Confirm Pickup"
+- waitForAnimationToEnd
+
+# الفئة 1
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 0
+
+- evalScript: ${output.cat0 = maestro.copiedText}
+
+# السعر 1
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 0
+
+- evalScript: ${output.price0 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_1=" + output.cat0 + ":" + output.price0)}
+
+# الفئة 2
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 1
+
+- evalScript: ${output.cat1 = maestro.copiedText}
+
+# السعر 2
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 1
+
+- evalScript: ${output.price1 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_2=" + output.cat1 + ":" + output.price1)}
+
+# الفئة 3
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 2
+
+- evalScript: ${output.cat2 = maestro.copiedText}
+
+# السعر 3
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 2
+
+- evalScript: ${output.price2 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_3=" + output.cat2 + ":" + output.price2)}

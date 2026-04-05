@@ -1,0 +1,67 @@
+appId: com.PetraRide_User
+---
+- launchApp
+
+- tapOn: Petra Ride
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/searchImageView
+
+- tapOn: "إلى أين تريد الذهاب ؟"
+- inputText: Makka Mall
+
+- tapOn:
+    point: 49%,15%
+
+- tapOn: "تأكيد نقطة الوصول"
+
+- tapOn:
+    id: com.PetraRide_User:id/search_card_view
+
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/clear_search_btn
+
+- inputText: Areefa Mall
+
+- tapOn: "Hikaya Pharmacy-Arefa Mall-صيدلية حكاية - عريفة مول"
+- tapOn: "تأكيد نقطة الانطلاق"
+
+- waitForAnimationToEnd
+
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 0
+
+- evalScript: ${output.before0 = maestro.copiedText}
+- evalScript: ${console.log("before0=" + output.before0)}
+
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 1
+
+- evalScript: ${output.before1 = maestro.copiedText}
+- evalScript: ${console.log("before1=" + output.before1)}
+
+- swipe:
+    start: 92%,86%
+    end: 92%,40%
+    duration: 900
+
+- waitForAnimationToEnd
+
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 0
+
+- evalScript: ${output.after0 = maestro.copiedText}
+- evalScript: ${console.log("after0=" + output.after0)}
+
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 1
+
+- evalScript: ${output.after1 = maestro.copiedText}
+- evalScript: ${console.log("after1=" + output.after1)}

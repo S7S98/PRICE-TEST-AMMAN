@@ -1,0 +1,68 @@
+appId: com.careem.acma
+---
+- launchApp
+
+- tapOn: Careem
+- tapOn: "Rides"
+
+- tapOn: "Where to?"
+- inputText: Makka Mall
+- tapOn: "Mecca Mall, Abdullah Al Dawoud St 20, Amman"
+
+- tapOn:
+    id: item_selected_address
+
+- tapOn: crossFilled
+- inputText: Areefa Mall
+
+- tapOn:
+    text: "Areefa Mall"
+    index: 1
+
+- tapOn: "Confirm pick-up"
+- waitForAnimationToEnd
+
+# Economy
+- copyTextFrom:
+    text: "Economy"
+    index: 0
+
+- evalScript: ${output.cat0 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 0
+
+- evalScript: ${output.price0 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_1=" + output.cat0 + ":" + output.price0)}
+
+# Taxi
+- copyTextFrom:
+    text: "Taxi"
+    index: 0
+
+- evalScript: ${output.cat1 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 1
+
+- evalScript: ${output.price1 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_2=" + output.cat1 + ":" + output.price1)}
+
+# Economy Plus
+- copyTextFrom:
+    text: "Economy Plus"
+    index: 0
+
+- evalScript: ${output.cat2 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 2
+
+- evalScript: ${output.price2 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_3=" + output.cat2 + ":" + output.price2)}

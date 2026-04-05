@@ -1,0 +1,23 @@
+maestro studio
+./adb.exe pair 192.220.108.59:PAIR_PORT
+
+cd /c/Users/Rama\ Zahran/Downloads/platform-tools
+./adb.exe pair IP:192.220.108.59:
+
+
+.........................
+cd /c/Users/Rama\ Zahran/Downloads/platform-tools
+.....
+./adb.exe connect 192.220.108.59:699625
+......
+
+
+
+cd /c/Users/Rama\ Zahran/Desktop
+maestro test careem.yaml --platform android
+
+cd /c/Users/Rama\ Zahran/Desktop
+maestro test petra.yaml --platform android
+
+cd /c/Users/Rama\ Zahran/Desktop
+maestro test jeeny.yaml --platform android

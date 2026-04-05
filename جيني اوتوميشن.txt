@@ -1,0 +1,13 @@
+- tapOn: Jeeny
+- waitForAnimationToEnd
+- tapOn: Search Icon
+- inputText: Makka Mall
+- tapOn:
+    point: 50%,11%
+- tapOn:
+    point: 84%,88%
+- waitForAnimationToEnd
+- inputText: Areefa Mall
+- tapOn:
+    point: 50%,11%
+- tapOn: "Confirm Pickup"

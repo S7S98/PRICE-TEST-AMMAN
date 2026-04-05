@@ -1,0 +1,16 @@
+- tapOn:
+    id: "me.com.easytaxi:id/lay_item_service_filter_inner"
+    index: 0
+
+- tapOn:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 0
+- tapOn: "JOD 2.09"
+
+- tapOn:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 0
+- tapOn:
+    id: "me.com.easytaxi:id/clRoot"
+- tapOn:
+    id: "me.com.easytaxi:id/fragment_container_view"

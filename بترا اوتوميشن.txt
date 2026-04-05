@@ -1,0 +1,17 @@
+- tapOn: Petra Ride
+- waitForAnimationToEnd
+- tapOn:
+    id: com.PetraRide_User:id/searchImageView
+- tapOn: إلى أين تريد الذهاب ؟
+- inputText: Makka Mall
+- tapOn:
+    point: 49%,15%
+- tapOn: تأكيد نقطة الوصول
+- tapOn:
+    id: com.PetraRide_User:id/search_card_view
+- waitForAnimationToEnd
+- tapOn:
+    id: com.PetraRide_User:id/clear_search_btn
+- inputText: Areefa Mall
+- tapOn: "Hikaya Pharmacy-Arefa Mall-صيدلية حكاية - عريفة مول"
+- tapOn: "تأكيد نقطة الانطلاق"

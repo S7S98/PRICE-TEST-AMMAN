@@ -1,0 +1,244 @@
+appId: com.PetraRide_User
+---
+
+# Petra
+- launchApp
+appId: com.PetraRide_User
+---
+- launchApp
+
+- tapOn: Petra Ride
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/searchImageView
+
+- tapOn: "إلى أين تريد الذهاب ؟"
+- inputText: Makka Mall
+
+- tapOn:
+    point: 49%,15%
+
+- tapOn: "تأكيد نقطة الوصول"
+
+- tapOn:
+    id: com.PetraRide_User:id/search_card_view
+
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/clear_search_btn
+
+- inputText: Areefa Mall
+
+- tapOn: "Hikaya Pharmacy-Arefa Mall-صيدلية حكاية - عريفة مول"
+- tapOn: "تأكيد نقطة الانطلاق"
+
+- waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible:
+      id: com.PetraRide_User:id/estimatedPrice
+    timeout: 8000
+
+# Economy
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 0
+
+- evalScript: ${output.price0Text = maestro.copiedText}
+- evalScript: ${output.lower0 = Math.min(...((output.price0Text.match(/\d+(\.\d+)?/g) || []).map(Number)))}
+- evalScript: ${output.price0 = +(output.lower0 * 1.05).toFixed(2)}
+- evalScript: ${console.log("Economy=" + output.price0)}
+
+# Taxi
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 1
+
+- evalScript: ${output.price1Text = maestro.copiedText}
+- evalScript: ${output.lower1 = Math.min(...((output.price1Text.match(/\d+(\.\d+)?/g) || []).map(Number)))}
+- evalScript: ${output.price1 = +(output.lower1 * 1.05).toFixed(2)}
+- evalScript: ${console.log("Taxi=" + output.price1)}
+
+# Swipe
+- swipe:
+    start: 92%,86%
+    end: 92%,40%
+    duration: 900
+
+- waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible:
+      id: com.PetraRide_User:id/estimatedPrice
+    timeout: 5000
+
+# Eco Plus
+- copyTextFrom:
+    id: com.PetraRide_User:id/estimatedPrice
+    index: 2
+
+- evalScript: ${output.price2Text = maestro.copiedText}
+- evalScript: ${output.lower2 = Math.min(...((output.price2Text.match(/\d+(\.\d+)?/g) || []).map(Number)))}
+- evalScript: ${output.price2 = +(output.lower2 * 1.05).toFixed(2)}
+- evalScript: ${console.log("EcoPlus=" + output.price2)}
+
+# Careem
+- launchApp:
+    appId: com.careem.acma
+appId: com.careem.acma
+---
+- launchApp
+
+- tapOn: Careem
+- tapOn: "Rides"
+
+- tapOn: "Where to?"
+- inputText: Makka Mall
+- tapOn: "Mecca Mall, Abdullah Al Dawoud St 20, Amman"
+
+- tapOn:
+    id: item_selected_address
+
+- tapOn: crossFilled
+- inputText: Areefa Mall
+
+- tapOn:
+    text: "Areefa Mall"
+    index: 1
+
+- tapOn: "Confirm pick-up"
+- waitForAnimationToEnd
+
+# Economy
+- copyTextFrom:
+    text: "Economy"
+    index: 0
+
+- evalScript: ${output.cat0 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 0
+
+- evalScript: ${output.price0 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_1=" + output.cat0 + ":" + output.price0)}
+
+# Taxi
+- copyTextFrom:
+    text: "Taxi"
+    index: 0
+
+- evalScript: ${output.cat1 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 1
+
+- evalScript: ${output.price1 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_2=" + output.cat1 + ":" + output.price1)}
+
+# Economy Plus
+- copyTextFrom:
+    text: "Economy Plus"
+    index: 0
+
+- evalScript: ${output.cat2 = maestro.copiedText}
+
+- copyTextFrom:
+    text: ".*JOD.*"
+    index: 2
+
+- evalScript: ${output.price2 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_3=" + output.cat2 + ":" + output.price2)}
+
+# Jeeny
+- launchApp:
+    appId: me.com.easytaxi
+appId: me.com.easytaxi
+---
+- launchApp
+
+- tapOn: Jeeny
+- waitForAnimationToEnd
+
+- tapOn: Search Icon
+- inputText: Makka Mall
+
+- tapOn:
+    point: 50%,11%
+
+- tapOn:
+    point: 84%,88%
+
+- waitForAnimationToEnd
+
+- inputText: Areefa Mall
+
+- tapOn:
+    point: 50%,11%
+
+- tapOn: "Confirm Pickup"
+- waitForAnimationToEnd
+
+# الفئة 1
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 0
+
+- evalScript: ${output.cat0 = maestro.copiedText}
+
+# السعر 1
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 0
+
+- evalScript: ${output.price0 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_1=" + output.cat0 + ":" + output.price0)}
+
+# الفئة 2
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 1
+
+- evalScript: ${output.cat1 = maestro.copiedText}
+
+# السعر 2
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 1
+
+- evalScript: ${output.price1 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_2=" + output.cat1 + ":" + output.price1)}
+
+# الفئة 3
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_service_filter"
+    index: 2
+
+- evalScript: ${output.cat2 = maestro.copiedText}
+
+# السعر 3
+- copyTextFrom:
+    id: "me.com.easytaxi:id/text_estimated_price"
+    index: 2
+
+- evalScript: ${output.price2 = maestro.copiedText}
+
+- evalScript: ${console.log("RESULT_3=" + output.cat2 + ":" + output.price2)}
+
+# WhatsApp
+- launchApp:
+    appId: com.whatsapp
+
+- tapOn: ♥ʂ7ʂ♥
+
+- inputText: ${output.finalMessage}
+
+- tapOn: Send

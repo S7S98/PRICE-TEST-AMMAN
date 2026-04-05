@@ -1,0 +1,75 @@
+appId: com.PetraRide_User
+---
+- launchApp
+
+- tapOn: Petra Ride
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/searchImageView
+
+- tapOn: "إلى أين تريد الذهاب ؟"
+- inputText: Makka Mall
+
+- tapOn:
+    point: 49%,15%
+
+- tapOn: "تأكيد نقطة الوصول"
+
+- tapOn:
+    id: com.PetraRide_User:id/search_card_view
+
+- waitForAnimationToEnd
+
+- tapOn:
+    id: com.PetraRide_User:id/clear_search_btn
+
+- inputText: Areefa Mall
+
+- tapOn: "Hikaya Pharmacy-Arefa Mall-صيدلية حكاية - عريفة مول"
+- tapOn: "تأكيد نقطة الانطلاق"
+
+- waitForAnimationToEnd
+
+# اقرأ أول كرت
+- copyTextFrom:
+    id: com.PetraRide_User:id/serviceLayout
+    index: 0
+
+- evalScript: |
+    output.card0Text = maestro.copiedText;
+
+# اقرأ ثاني كرت
+- copyTextFrom:
+    id: com.PetraRide_User:id/serviceLayout
+    index: 1
+
+- evalScript: |
+    output.card1Text = maestro.copiedText;
+
+# انزل لتحت حتى يظهر إيكو بلس
+- swipe:
+    start: 80%,85%
+    end: 80%,45%
+    duration: 700
+
+- waitForAnimationToEnd
+
+# اقرأ ثالث كرت بعد السكرول
+- copyTextFrom:
+    id: com.PetraRide_User:id/serviceLayout
+    index: 2
+
+- evalScript: |
+    output.card2Text = maestro.copiedText;
+
+# اطبع النصوص كاملة
+- evalScript: |
+    console.log("card0Text:");
+    console.log(output.card0Text || "EMPTY");
+
+    console.log("card1Text:");
+    console.log(output.card1Text || "EMPTY");
+
+    console.log("card2Text:");
+    console.log(output.card2Text || "EMPTY");

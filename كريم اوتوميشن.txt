@@ -1,0 +1,18 @@
+- tapOn: Careem
+- tapOn: "Rides"
+- tapOn: "Where to?"
+- inputText: Makka Mall
+- tapOn: "Mecca Mall, Abdullah Al Dawoud St 20, Amman"
+- tapOn:
+    id: item_selected_address
+- tapOn: crossFilled
+- inputText: Areefa Mall
+- tapOn:
+    text: "Areefa Mall"
+    index: 1
+- tapOn: "Confirm pick-up"
+- tapOn: Home
+- tapOn: WhatsApp
+- tapOn: ♥ʂ7ʂ♥
+- inputText: Done test
+- tapOn: Send
